@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CalCraft — Go Bears! 🐻</title>
+  </head>
+  <body>
+    <!-- The WebGL canvas is appended here by Renderer -->
+    <div id="app"></div>
+
+    <!-- HUD: above the canvas, ignores the mouse -->
+    <div id="hud">
+      <div id="crosshair">+</div>
+      <div id="debug-overlay" class="hidden"></div>
+      <div id="hotbar-label"></div>
+      <div id="stats">
+        <div id="armor-bar" class="stat-row"></div>
+        <div id="health-bar" class="stat-row"></div>
+        <div id="air-bar" class="stat-row"></div>
+        <div id="hunger-bar" class="stat-row"></div>
+      </div>
+      <div id="xp-wrap">
+        <div id="xp-level"></div>
+        <div id="xp-bar"><div id="xp-fill"></div></div>
+      </div>
+      <div id="hotbar"></div>
+      <div id="save-note"></div>
+    </div>
+    <div id="damage-flash"></div>
+    <div id="fire-overlay"></div>
+    <div id="sleep-overlay" class="hidden"></div>
+
+    <!-- Death screen -->
+    <div id="death-screen" class="hidden">
+      <h1>You died!</h1>
+      <p>Your items scattered where you fell.</p>
+      <button id="btn-respawn">Respawn</button>
+    </div>
+
+    <!-- Inventory / crafting / furnace / creative palette -->
+    <div id="inventory-panel" class="hidden">
+      <div id="armor-section" class="inv-row hidden">
+        <div class="armor-col">
+          <div id="armor-helmet" class="slot armor-slot" data-slot="helmet"></div>
+          <div id="armor-chest" class="slot armor-slot" data-slot="chest"></div>
+          <div id="armor-legs" class="slot armor-slot" data-slot="legs"></div>
+          <div id="armor-boots" class="slot armor-slot" data-slot="boots"></div>
+        </div>
+      </div>
+      <div id="craft-section" class="inv-row">
+        <div id="craft-grid" class="slot-grid"></div>
+        <div class="craft-arrow">→</div>
+        <div id="craft-result" class="slot result"></div>
+      </div>
+      <div id="enchant-section" class="inv-row hidden">
+        <div id="enchant-item" class="slot"></div>
+        <div class="enchant-options">
+          <button class="enchant-opt" data-tier="1">Lvl 1 · 1 lapis</button>
+          <button class="enchant-opt" data-tier="2">Lvl 2 · 2 lapis</button>
+          <button class="enchant-opt" data-tier="3">Lvl 3 · 3 lapis</button>
+        </div>
+        <div id="enchant-lapis" class="slot"></div>
+      </div>
+      <div id="furnace-section" class="inv-row hidden">
+        <div class="furnace-col">
+          <div id="furnace-input" class="slot"></div>
+          <div id="furnace-flame">🔥</div>
+          <div id="furnace-fuel" class="slot"></div>
+        </div>
+        <div class="furnace-col">
+          <div id="furnace-arrow"><div id="furnace-arrow-fill"></div></div>
+        </div>
+        <div id="furnace-output" class="slot result"></div>
+      </div>
+      <div id="chest-section" class="inv-row hidden">
+        <div id="chest-grid" class="slot-grid"></div>
+      </div>
+      <div id="creative-section" class="hidden">
+        <input id="palette-search" type="text" placeholder="Search items…" autocomplete="off" />
+        <div id="creative-palette" class="slot-grid"></div>
+      </div>
+      <div id="inv-main" class="slot-grid"></div>
+      <div id="inv-hotbar" class="slot-grid"></div>
+      <p class="inv-hint">E / Esc to close · shift-click to quick-move · right-click for half/one</p>
+    </div>
+    <div id="cursor-stack" class="slot hidden"></div>
+
+    <!-- Menu: loading / start / pause / settings -->
+    <div id="menu">
+      <h1 id="game-title">Cal<span class="gold">Craft</span></h1>
+      <p class="tagline">Fiat Lux · University of California, Berkeley · 🐻 Go Bears!</p>
+      <p id="menu-message">Loading…</p>
+      <div id="menu-buttons" class="hidden">
+        <button id="btn-play">Play</button>
+        <button id="btn-mode">Mode: Survival</button>
+        <button id="btn-settings">Settings</button>
+        <button id="btn-save">Save World</button>
+        <button id="btn-new-world" class="danger">New World</button>
+        <p class="controls">
+          WASD move · Space jump · Shift sprint · Alt sneak · E inventory ·
+          F fly (creative) · Q drop · F3 debug · Left click mine/attack ·
+          Right click place/use/eat · hold Right with a bow to draw
+        </p>
+      </div>
+      <div id="settings-panel">
+        <h2>Settings</h2>
+        <label>Render distance <input id="set-render" type="range" min="3" max="10" step="1" /><span id="set-render-value"></span></label>
+        <label>Field of view <input id="set-fov" type="range" min="60" max="100" step="1" /><span id="set-fov-value"></span></label>
+        <label>Mouse sensitivity <input id="set-sens" type="range" min="0.3" max="2" step="0.05" /><span id="set-sens-value"></span></label>
+        <label>Master volume <input id="set-master" type="range" min="0" max="1" step="0.05" /><span id="set-master-value"></span></label>
+        <label>Ambient volume <input id="set-ambient" type="range" min="0" max="1" step="0.05" /><span id="set-ambient-value"></span></label>
+        <label>Day length <input id="set-daylen" type="range" min="120" max="1200" step="60" /><span id="set-daylen-value"></span></label>
+        <label class="check">Show debug overlay (F3) <input id="set-debug" type="checkbox" /></label>
+        <div class="settings-buttons">
+          <button id="btn-settings-reset">Reset defaults</button>
+          <button id="btn-settings-back">Back</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
